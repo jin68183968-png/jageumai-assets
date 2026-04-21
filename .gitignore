@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Build
+dist/
+build/
+
+# Output (수집 산출물은 커밋하지 않음)
+output/
+
+# Google Drive OAuth
+client_secret.json
+token.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

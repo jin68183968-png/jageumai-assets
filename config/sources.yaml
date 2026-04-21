@@ -1,0 +1,46 @@
+# 포털별 수집 설정.
+# 각 수집기(BizinfoCollector, KStartupCollector 등) 는 해당 섹션을 참조.
+sources:
+  bizinfo:
+    base_url: "https://www.bizinfo.go.kr"
+    crawl_delay: 4.0
+    category_default: "기타"
+    # 기업마당 카테고리 코드 (예시 — 포털에서 확인 후 보강)
+    categories:
+      "01": "금융"
+      "02": "기술R&D"
+      "03": "인력"
+      "04": "수출"
+      "05": "내수"
+      "06": "창업"
+      "07": "경영"
+
+  kstartup:
+    base_url: "https://www.k-startup.go.kr"
+    crawl_delay: 4.0
+    category_default: "창업"
+
+  kosmes:
+    base_url: "https://www.kosmes.or.kr"
+    crawl_delay: 4.0
+    category_default: "금융"
+
+  work24:
+    base_url: "https://www.work24.go.kr"
+    crawl_delay: 4.0
+    category_default: "인력"
+
+  keit_kiat:
+    base_url: ""
+    crawl_delay: 4.0
+    category_default: "기술R&D"
+
+  vouchers:
+    base_url: ""
+    crawl_delay: 4.0
+    category_default: "경영"
+
+  local_tp:
+    base_url: ""
+    crawl_delay: 4.0
+    category_default: "기타"
