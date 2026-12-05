@@ -53,6 +53,32 @@ p.t{font-size:7.9pt;line-height:1.8;color:var(--g1)}
 .banner b span{font-weight:500;color:var(--g1)}
 .banner img{position:absolute;right:6mm;bottom:2mm;height:17mm}
 
+
+/* ---------- contents ---------- */
+.ctn{list-style:none;margin:0;padding:0;border-top:.3mm solid var(--navy)}
+.ctn li{display:grid;grid-template-columns:17mm 1fr 12mm;align-items:center;height:14.5mm;border-bottom:.25mm solid #dfe6ee}
+.ctn .no{font-size:20pt;font-weight:800;color:var(--blue);letter-spacing:-.5pt;line-height:1}
+.ctn .tt b{display:block;font-size:11pt;font-weight:700;color:var(--navy);letter-spacing:-.3pt}
+.ctn .tt span{display:block;font-size:7pt;color:var(--g2);margin-top:.8mm}
+.ctn .pg{text-align:right;font-size:9pt;font-weight:700;color:var(--navy)}
+.ctn .pg:before{content:"p.";font-size:6.5pt;font-weight:500;color:var(--g3);margin-right:.6mm}
+.bk{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm}
+.bk .cat{display:flex;align-items:center;gap:1.8mm;margin:3.2mm 0 1.4mm;font-size:7.6pt;font-weight:700;color:var(--navy)}
+.bk .cat i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--blue);color:#fff;font-size:6.4pt;font-weight:800}
+.bk .cat em{font-style:normal;font-weight:500;color:var(--g3);font-size:6.4pt;margin-left:auto}
+.bk .b{display:flex;gap:2mm;align-items:baseline;padding:1.15mm 0 1.15mm 6.4mm;border-bottom:.2mm dotted #cfd8e3;white-space:nowrap;overflow:hidden}
+.bk .b code{font-family:P;font-size:6.4pt;font-weight:700;color:var(--blue);flex:none;width:10mm}
+.bk .b b{font-size:7.4pt;font-weight:600;color:var(--g1)}
+.bk .b span{font-size:6.4pt;color:var(--g2);overflow:hidden;text-overflow:ellipsis}
+
+.wv{margin-top:8mm;background:var(--pale2);border:.25mm solid #dbe6f2;border-radius:1mm;padding:4mm 5mm}
+.wv .h{display:flex;align-items:baseline;gap:2.4mm;font-size:8.4pt;font-weight:700;color:var(--navy)}
+.wv .h span{font-size:6.6pt;font-weight:500;color:var(--g2)}
+.wv .st{display:flex;align-items:center;gap:1.4mm;margin-top:3mm;flex-wrap:nowrap}
+.wv .st b{flex:1;text-align:center;background:#fff;border:.25mm solid #c9dbee;border-radius:.8mm;padding:1.6mm 0;font-size:6.6pt;font-weight:700;color:var(--blue)}
+.wv .st b small{display:block;font-size:5.6pt;font-weight:500;color:var(--g2);margin-top:.4mm}
+.wv .st i{flex:none;width:1.4mm;height:1.4mm;border-top:.3mm solid var(--g3);border-right:.3mm solid var(--g3);transform:rotate(45deg)}
+
 /* ---------- cover ---------- */
 .cover .brand{position:absolute;right:16mm;bottom:16mm;height:9.4mm}
 .cover .ed{position:absolute;right:16mm;top:64mm;font-size:16pt;font-weight:700;color:var(--navy);letter-spacing:-.3pt}
@@ -290,7 +316,25 @@ p.t{font-size:7.9pt;line-height:1.8;color:var(--g1)}
   </svg>
 </section>
 
-<!-- ======================= 2. INTRO + PATH ======================= -->
+<!-- ======================= 2. CONTENTS ======================= -->
+<section class="page">
+  <div class="hd"><div class="pn">02</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>목차</h2></div>
+  <div class="body">
+    <ol class="ctn">
+      <li><span class="no">01</span><span class="tt"><b>법인세일즈 라이브러리 소개</b><span>라이브러리 소개 · 5원칙 · 학습 경로 · 업종별 사례집</span></span><span class="pg">03</span></li>
+      <li><span class="no">02</span><span class="tt"><b>라이브러리 구성</b><span>레벨 시리즈 73권 + 업종별 사례집 21권 · 사례집 공통 8장</span></span><span class="pg">04</span></li>
+      <li><span class="no">03</span><span class="tt"><b>10개 카테고리</b><span>영업기본기 · 정책자금 · 정부지원금 · 재무제표 · 인증 · 세무 · 판로 외</span></span><span class="pg">05</span></li>
+      <li><span class="no">04</span><span class="tt"><b>대표 도서 소개</b><span>기초 1권 · 중급 2권 · 상급 1권, 대표 도서 4권 미리보기</span></span><span class="pg">06</span></li>
+      <li><span class="no">05</span><span class="tt"><b>업종별 사례집 미리보기</b><span>K01 기계 · 장비 제조 데이터 카드 · 자금 라우팅 · 사례 3개</span></span><span class="pg">07</span></li>
+    </ol>
+    <div class="sec" style="margin-top:10mm">기초편 수록 도서 · 19권</div>
+    <div class="bk"><div><div class="cat"><i>S</i>영업기본기 · 상담<em>3권</em></div><div class="b"><code>B-S01</code><b>법인영업 첫걸음</b><span>개인영업과 무엇이 다른가</span></div><div class="b"><code>B-S02</code><b>대표의 언어</b><span>첫 미팅 30분 화법</span></div><div class="b"><code>B-S03</code><b>1차 무상진단 실전</b><span>체크리스트 15문항과 서류 목록</span></div><div class="cat"><i>F</i>정책자금 · 대출 · 융자<em>3권</em></div><div class="b"><code>B-F01</code><b>정책자금 전체 지도</b><span>2026년 돈의 흐름</span></div><div class="b"><code>B-F02</code><b>대출·융자·보증 기본기</b><span>같은 1억, 다른 돈</span></div><div class="b"><code>B-F03</code><b>Gate Check</b><span>되는 회사, 안 되는 회사</span></div><div class="cat"><i>G</i>정부지원금<em>2권</em></div><div class="b"><code>B-G01</code><b>상환 없는 돈 입문</b><span>지원금 지도</span></div><div class="b"><code>B-G02</code><b>공고문 읽는 법</b><span>10분 해부</span></div><div class="cat"><i>R</i>재무제표 · 신용평가<em>4권</em></div><div class="b"><code>B-R01</code><b>재무제표 3장 10분</b><span>재무상태표·손익계산서·현금흐름표</span></div><div class="b"><code>B-R02</code><b>비율 7개로 회사 읽기</b><span></span></div><div class="b"><code>B-R03</code><b>업종평균과 비교하는 법</b><span>한국은행 기업경영분석 활용</span></div><div class="b"><code>B-R04</code><b>법인의 돈, 대표의 돈</b><span>가지급금·가수금·자본금 기초</span></div></div><div><div class="cat"><i>C</i>인증 · IP<em>1권</em></div><div class="b"><code>B-C01</code><b>기업인증 지도</b><span>무엇이 무엇을 여나</span></div><div class="cat"><i>T</i>세무 · 절세<em>1권</em></div><div class="b"><code>B-T01</code><b>법인세 기초와 세액공제 지도</b><span></span></div><div class="cat"><i>M</i>판로<em>1권</em></div><div class="b"><code>B-M01</code><b>판로지원 입문</b><span>조달과 수출의 문</span></div><div class="cat"><i>P</i>법인리스크 · 보험<em>1권</em></div><div class="b"><code>B-P01</code><b>법인보험의 제자리</b><span>정책자금 다음의 정당한 순서</span></div><div class="cat"><i>E</i>성장 · 투자 · 승계<em>1권</em></div><div class="b"><code>B-E01</code><b>기업 생애주기와 자금 타이밍</b><span></span></div><div class="cat"><i>O</i>시스템 · 컴플라이언스<em>2권</em></div><div class="b"><code>B-O01</code><b>정직한 영업</b><span>법인영업 컴플라이언스 입문</span></div><div class="b"><code>B-O02</code><b>도구로 일하기</b><span>자금AI·정책자금 MCP 입문</span></div></div></div>
+    <div class="wv"><div class="h">신입 2주 온보딩 추천 순서 <span>Wave 1 · 기초 8권 + 사례집 K01 · K03 · K10</span></div><div class="st"><b>B-S01<small>첫걸음</small></b><i></i><b>B-S03<small>무상진단</small></b><i></i><b>B-F01<small>자금 지도</small></b><i></i><b>B-F03<small>Gate Check</small></b><i></i><b>B-R01<small>재무제표 3장</small></b><i></i><b>B-R02<small>비율 7개</small></b><i></i><b>B-R03<small>업종평균</small></b><i></i><b>B-O01<small>정직한 영업</small></b></div></div>
+  </div>
+  <div class="ft"><img class="brand sm" src="logo/logo-full.png" alt="기업진단센터"></div>
+</section>
+
+<!-- ======================= 3. INTRO + PATH ======================= -->
 <section class="page">
   <div class="frame"></div>
   <div class="dots"></div>
@@ -341,12 +385,12 @@ p.t{font-size:7.9pt;line-height:1.8;color:var(--g1)}
     <div class="ph" style="position:relative;height:36mm;border-radius:1mm;background-image:url(img/sme-warehouse.jpg)"></div>
     <div class="ph" style="position:relative;height:36mm;border-radius:1mm;background-image:url(img/photo-consult.jpg)"></div>
   </div>
-  <div class="ft-l" style="left:18mm;bottom:12mm">02</div>
+  <div class="ft-l" style="left:18mm;bottom:12mm">03</div>
 </section>
 
-<!-- ======================= 3. STRUCTURE ======================= -->
+<!-- ======================= 4. STRUCTURE ======================= -->
 <section class="page">
-  <div class="hd"><div class="pn">03</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>라이브러리 구성</h2></div>
+  <div class="hd"><div class="pn">04</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>라이브러리 구성</h2></div>
   <div class="body">
     <p class="lead">법인세일즈 라이브러리는 <b style="color:var(--blue)">레벨 시리즈 73권</b>과 <b style="color:var(--blue)">업종별 사례집 21권</b>으로 구성됩니다. 모든 책은 10개 카테고리 중 하나에 속하며, 근거는 자금AI 정책자금 MCP의 원문 데이터입니다.</p>
 
@@ -392,9 +436,9 @@ p.t{font-size:7.9pt;line-height:1.8;color:var(--g1)}
   <div class="ft"><img class="brand sm" src="logo/logo-full.png" alt="기업진단센터"></div>
 </section>
 
-<!-- ======================= 4. CATEGORIES ======================= -->
+<!-- ======================= 5. CATEGORIES ======================= -->
 <section class="page">
-  <div class="hd"><div class="pn">04</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>10개 카테고리</h2></div>
+  <div class="hd"><div class="pn">05</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>10개 카테고리</h2></div>
   <div class="body">
     <div class="sec" style="margin-top:0">카테고리 체계</div>
     <p class="t" style="margin-bottom:5mm">모든 책은 아래 10개 카테고리 중 정확히 하나에 속합니다. 업종별 사례집은 사례 안에서 10개 카테고리를 모두 가로지릅니다.</p>
@@ -426,9 +470,9 @@ p.t{font-size:7.9pt;line-height:1.8;color:var(--g1)}
   <div class="banner"><b>정책자금 · 정부지원금 · 대출·융자 · 재무제표<br><span>법인영업의 모든 언어를 한 시리즈로 배웁니다.</span></b><img src="img/illust-3d.png"></div>
 </section>
 
-<!-- ======================= 5. FEATURED BOOKS ======================= -->
+<!-- ======================= 6. FEATURED BOOKS ======================= -->
 <section class="page">
-  <div class="hd"><div class="pn">05</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>대표 도서 소개</h2></div>
+  <div class="hd"><div class="pn">06</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>대표 도서 소개</h2></div>
   <div class="body">
     <div class="sec" style="margin-top:0">기초 시리즈 · 재무제표 · 신용평가</div>
     <div class="band">B-R01 『재무제표 3장 10분 — 재무상태표 · 손익계산서 · 현금흐름표』</div>
@@ -480,9 +524,9 @@ p.t{font-size:7.9pt;line-height:1.8;color:var(--g1)}
   <div class="banner"><b>모든 수치는 MCP 원문으로 확인한 <span style="color:var(--blue);font-weight:700">[FACT]</span>,<br><span>현장 기준은 [실무], 확인이 필요한 항목은 [❓]로 표시합니다.</span></b><img src="img/illust-3d.png"></div>
 </section>
 
-<!-- ======================= 6. CASEBOOK ======================= -->
+<!-- ======================= 7. CASEBOOK ======================= -->
 <section class="page">
-  <div class="hd"><div class="pn">06</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>업종별 사례집 미리보기</h2></div>
+  <div class="hd"><div class="pn">07</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>업종별 사례집 미리보기</h2></div>
   <div class="body">
     <div class="sec" style="margin-top:0">K01 기계 · 장비 제조 (KSIC C29) — 데이터 카드</div>
     <div class="kpis">
@@ -527,7 +571,7 @@ p.t{font-size:7.9pt;line-height:1.8;color:var(--g1)}
   <div class="ft"><img class="brand sm" src="logo/logo-full.png" alt="기업진단센터"></div>
 </section>
 
-<!-- ======================= 7. BACK COVER ======================= -->
+<!-- ======================= 8. BACK COVER ======================= -->
 <section class="page back">
   <div class="c">
     <img class="brand" src="logo/logo-full.png" alt="기업진단센터">
