@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>법인세일즈 라이브러리 — 기업진단센터</title>
+<style>
+@font-face{font-family:P;src:url(fonts/Pretendard-Light.woff2);font-weight:300}
+@font-face{font-family:P;src:url(fonts/Pretendard-Regular.woff2);font-weight:400}
+@font-face{font-family:P;src:url(fonts/Pretendard-Medium.woff2);font-weight:500}
+@font-face{font-family:P;src:url(fonts/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(fonts/Pretendard-Bold.woff2);font-weight:700}
+@font-face{font-family:P;src:url(fonts/Pretendard-ExtraBold.woff2);font-weight:800}
+:root{
+  --blue:#2f6db5; --blue-d:#1d4f8c; --navy:#1b3557; --teal:#3aa6b9; --mint:#9fd3d8;
+  --pale:#eaf2fa; --pale2:#f4f8fc; --line:#c9dbee; --g1:#4a5563; --g2:#7b8694; --g3:#aab3bf;
+}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:P,sans-serif;color:var(--g1);background:#d9dde2;-webkit-print-color-adjust:exact;print-color-adjust:exact;word-break:keep-all}
+.page{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;margin:0 auto 10mm;page-break-after:always}
+@media print{body{background:#fff}.page{margin:0}}
+
+/* ---------- logo ---------- */
+.logo{display:flex;align-items:center;gap:2.2mm}
+.logo .mark{width:9mm;height:9mm}
+.logo .ko{font-weight:800;font-size:13.5pt;color:var(--navy);letter-spacing:-.3pt;line-height:1}
+.logo .en{font-weight:600;font-size:5pt;color:var(--g2);letter-spacing:.9pt;margin-top:1mm;line-height:1}
+.logo.sm .mark{width:6.5mm;height:6.5mm}.logo.sm .ko{font-size:9.5pt}.logo.sm .en{font-size:3.8pt}
+
+/* ---------- icon badge ---------- */
+.ic{width:11mm;height:11mm;border-radius:50%;background:var(--pale);display:flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:5.6mm;height:5.6mm;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic.w{background:#fff;border:.3mm solid var(--line)}
+.ic.lg{width:15mm;height:15mm}.ic.lg svg{width:7.4mm;height:7.4mm}
+
+/* ---------- inner header (corner bracket like reference) ---------- */
+.hd{position:absolute;left:16mm;right:16mm;top:14mm;height:20mm}
+.hd:before{content:"";position:absolute;left:0;top:3mm;right:0;height:16mm;border-top:.3mm solid var(--g3);border-left:.3mm solid var(--g3);border-top-left-radius:5mm}
+.hd .pn{position:absolute;right:0;top:0;font-size:6pt;color:var(--g3);font-weight:500}
+.hd .en{position:absolute;left:5mm;top:7mm;font-size:6.5pt;letter-spacing:.6pt;color:var(--g2);font-weight:500}
+.hd h2{position:absolute;left:5mm;top:10.5mm;font-size:17pt;font-weight:700;color:var(--blue);letter-spacing:-.5pt}
+.ft{position:absolute;right:16mm;bottom:10mm}
+.ft-l{position:absolute;left:16mm;bottom:11.5mm;font-size:6pt;color:var(--g3);letter-spacing:.4pt}
+.body{position:absolute;left:16mm;right:16mm;top:42mm;bottom:22mm}
+.lead{font-size:8.4pt;line-height:1.75;color:var(--g1)}
+.sec{display:flex;align-items:center;gap:2mm;font-size:11pt;font-weight:700;color:var(--blue);margin:9mm 0 4mm}
+.sec:before{content:"";width:1.6mm;height:1.6mm;background:var(--blue)}
+.band{background:var(--pale);color:var(--blue-d);font-size:8.2pt;font-weight:600;text-align:center;padding:1.6mm 0;border-radius:.8mm}
+p.t{font-size:7.9pt;line-height:1.8;color:var(--g1)}
+.banner{position:absolute;left:16mm;right:16mm;bottom:22mm;height:21mm;background:linear-gradient(90deg,#e7f0f9,#f3f8fc);border-radius:1mm;display:flex;align-items:center;padding-left:7mm}
+.banner b{font-size:8.6pt;color:var(--blue);line-height:1.55;font-weight:700}
+.banner b span{font-weight:500;color:var(--g1)}
+.banner img{position:absolute;right:4mm;bottom:1mm;height:25mm}
+
+/* ---------- cover ---------- */
+.cover .logo{position:absolute;right:16mm;top:16mm}
+.cover .sub{position:absolute;left:30mm;top:52mm;font-size:10pt;color:var(--blue);font-weight:500;letter-spacing:-.2pt}
+.cover h1{position:absolute;left:30mm;top:58mm;font-size:31pt;font-weight:800;color:#5a6472;letter-spacing:-1.5pt;line-height:1.15}
+.cover h1 em{font-style:normal;color:var(--blue)}
+.ph{position:absolute;background-size:cover;background-position:center}
+.ol{position:absolute;border:.35mm solid #8fa9c4}
+.cover .meta{position:absolute;left:30mm;bottom:22mm;font-size:7pt;color:var(--g2);line-height:1.6}
+.cover .meta b{display:block;font-size:8.5pt;color:var(--navy);font-weight:700}
+.cover .tag{position:absolute;right:16mm;bottom:22mm;text-align:right;font-size:6.5pt;color:var(--g2);line-height:1.7}
+.cover .tag b{color:var(--blue);font-size:10pt;font-weight:800}
+
+/* ---------- page 2 ---------- */
+.frame{position:absolute;inset:0;border:7mm solid #e3edf8}
+.dots{position:absolute;left:22mm;right:22mm;top:16mm;height:62mm;background-image:radial-gradient(#d3e1f1 24%,transparent 27%);background-size:2.2mm 2.2mm;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);opacity:.9}
+.p2c{position:absolute;left:14mm;right:14mm;text-align:center}
+.kick{font-size:7.4pt;color:var(--blue);font-weight:600}
+.p2c h2{font-size:17pt;font-weight:800;color:var(--blue);letter-spacing:-.5pt;margin-top:1mm}
+.lbl{font-size:7.6pt;letter-spacing:.6pt;color:var(--teal);font-weight:600;margin-bottom:2.4mm}
+.cards{display:flex;gap:2.6mm;justify-content:center}
+.card{width:30mm;height:34mm;border:.3mm solid var(--line);border-radius:1mm;background:#fff;padding:3mm 2mm;text-align:center;box-shadow:0 .6mm 1.6mm rgba(40,80,130,.08)}
+.card .ic{margin:0 auto 2mm}
+.card b{display:block;font-size:7.4pt;color:var(--navy);margin-bottom:1mm}
+.card span{font-size:5.9pt;color:var(--g2);line-height:1.5;display:block}
+.tl{position:relative;margin:0 6mm}
+.tl .row{display:flex;justify-content:space-between;position:relative;padding-top:5mm}
+.tl .row:before{content:"";position:absolute;left:2mm;right:2mm;top:6.4mm;height:.35mm;background:var(--blue)}
+.tl .n{position:relative;width:30mm;text-align:left}
+.tl .n i{position:absolute;left:0;top:-.5mm;width:3mm;height:3mm;border-radius:50%;background:#fff;border:.45mm solid var(--blue)}
+.tl .n b{display:block;margin-top:4.5mm;font-size:8.2pt;color:var(--blue);font-weight:700}
+.tl .n span{display:block;font-size:6pt;line-height:1.55;color:var(--g1);margin-top:.8mm}
+.tl .loop{position:absolute;right:-6mm;top:6.2mm;width:12mm;height:31.6mm;border:.35mm solid var(--blue);border-left:none;border-radius:0 6mm 6mm 0}
+.tl .row2{margin-top:8mm}
+.tl .row2:after{content:"";position:absolute;right:-1mm;top:5.3mm;border-left:2.4mm solid var(--blue);border-top:1.2mm solid transparent;border-bottom:1.2mm solid transparent}
+
+/* ---------- page 3 diagram ---------- */
+.box{border:.35mm solid var(--blue);border-radius:1.2mm;overflow:hidden}
+.box .h{background:var(--blue);color:#fff;text-align:center;font-size:9pt;font-weight:700;padding:1.6mm}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm 4mm;padding:4mm 6mm}
+.chip{background:#8db0d6;color:#fff;font-size:7.4pt;text-align:center;padding:1.8mm 0;border-radius:.6mm;font-weight:500}
+.up{text-align:center;color:var(--blue);font-size:8.5pt;font-weight:700;margin:3mm 0}
+.up:before{content:"";display:block;margin:0 auto 1mm;width:0;height:0;border-left:1.6mm solid transparent;border-right:1.6mm solid transparent;border-bottom:2.2mm solid #8db0d6}
+.up:after{content:"";display:block;margin:-0.8mm auto 0;width:.6mm;height:3mm;background:#8db0d6;position:relative;top:-6.6mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.colh{background:var(--blue);color:#fff;text-align:center;font-size:8.2pt;font-weight:700;padding:1.8mm;border-radius:.6mm;margin-bottom:1.6mm}
+.colh.hl{background:#3b88d1}
+.li{display:flex;justify-content:space-between;background:#eef3f9;border:.25mm solid #dbe6f2;font-size:7.4pt;color:#5d6a79;padding:1.8mm 3mm;border-radius:.5mm;margin-bottom:1.2mm}
+.li b{color:var(--blue);font-weight:700}
+.src{margin:0 auto;width:96mm;border:.3mm solid var(--line);border-radius:1mm;text-align:center;padding:2.6mm;box-shadow:0 .6mm 1.6mm rgba(40,80,130,.1)}
+.src .s1{font-size:7pt;color:var(--g1)}
+.src .s2{font-size:11pt;font-weight:800;color:var(--navy);margin-top:.8mm;letter-spacing:-.3pt}
+.src .s2 span{color:var(--teal)}
+
+/* ---------- page 4 ---------- */
+.catgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm 2mm;text-align:center}
+.catgrid .ic{margin:0 auto 1.6mm}
+.catgrid b{display:block;font-size:7.2pt;color:var(--navy)}
+.catgrid code{font-family:P;font-size:5.8pt;color:var(--teal);font-weight:700;letter-spacing:.4pt}
+.catgrid span{display:block;font-size:5.7pt;color:var(--g2);line-height:1.45;margin-top:.6mm}
+.point{display:flex;gap:4mm;margin-top:1mm}
+.pcard{width:34mm;background:linear-gradient(180deg,#4a8fd0,#2f6db5);border-radius:1.4mm;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4mm}
+.pcard svg{width:13mm;height:13mm}
+.pcard .bar{width:10mm;height:.3mm;background:rgba(255,255,255,.6);margin:3mm 0;transform:rotate(-35deg)}
+.pcard b{font-size:9pt;line-height:1.35}
+.prow{flex:1;display:flex;flex-direction:column;gap:2.6mm}
+.pr{display:flex;align-items:center;gap:3mm;background:var(--pale2);border-radius:8mm 3mm 3mm 8mm;padding:2.2mm 3mm 2.2mm 2.2mm;position:relative}
+.pr:before{content:"";position:absolute;left:-4mm;top:50%;width:4mm;border-top:.3mm dashed #9cb8d6}
+.pr .lv{width:15mm;text-align:center;font-size:6pt;color:var(--blue);font-weight:700;line-height:1.3}
+.pr .lv .ic{margin:0 auto 1mm;background:#fff}
+.pr ul{list-style:none;font-size:6.3pt;line-height:1.65;color:var(--g1)}
+.pr ul li:before{content:"· ";color:var(--blue);font-weight:700}
+.pr ul b{color:var(--navy)}
+
+/* ---------- page 5 ---------- */
+.feat{display:grid;grid-template-columns:1fr 34mm;gap:5mm;margin-top:3mm}
+.bookc{height:44mm;border-radius:.8mm;position:relative;overflow:hidden;background:#fff;box-shadow:1mm 1.4mm 2.8mm rgba(30,60,100,.25)}
+.bookc .bh{position:absolute;left:3mm;top:4mm;font-size:4.4pt;color:var(--blue);font-weight:600}
+.bookc .bt{position:absolute;left:3mm;top:6.6mm;font-size:8pt;font-weight:800;color:#5a6472;line-height:1.15;letter-spacing:-.3pt}
+.bookc .bt em{font-style:normal;color:var(--blue)}
+.bookc .b1{left:4mm;top:19mm;width:8mm;height:20mm;border-radius:4mm}
+.bookc .b2{left:13.5mm;top:16mm;width:8mm;height:22mm;border-radius:4mm}
+.bookc .b3{left:23mm;top:19mm;width:7mm;height:7mm;border-radius:50%}
+.bookc .b4{left:23mm;top:27mm;width:7mm;height:7mm;border-radius:50%;background:var(--mint)}
+.bookc .bl{position:absolute;right:2mm;top:2mm;font-size:3.6pt;font-weight:800;color:var(--navy)}
+.toc{list-style:none;counter-reset:c;margin-top:2.6mm}
+.toc li{counter-increment:c;font-size:7.3pt;line-height:2.05;color:var(--g1);border-bottom:.2mm dotted var(--line)}
+.toc li:before{content:counter(c,decimal-leading-zero);color:var(--teal);font-weight:700;margin-right:2mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:3mm}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin-top:3mm}
+.imgs div{height:38mm;border-radius:.8mm;background-size:cover;background-position:center}
+.imgs.one{grid-template-columns:1fr}
+
+/* ---------- page 6 ---------- */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin-top:3mm}
+.kpi{border:.3mm solid var(--line);border-radius:1mm;padding:3.6mm 2mm;text-align:center;background:#fff}
+.kpi.hl{background:var(--blue);border-color:var(--blue)}
+.kpi span{display:block;font-size:6.6pt;color:var(--g2)}
+.kpi b{display:block;font-size:16pt;font-weight:800;color:var(--navy);margin:.8mm 0 .2mm;letter-spacing:-.4pt}
+.kpi i{font-style:normal;font-size:5.4pt;color:var(--g3)}
+.kpi.hl span,.kpi.hl i{color:#d6e6f7}.kpi.hl b{color:#fff}
+.note{font-size:6.2pt;color:var(--g2);margin-top:1.6mm;line-height:1.55}
+.route{display:flex;align-items:stretch;gap:0;margin-top:3mm}
+.route .st{flex:1;background:var(--pale2);border:.3mm solid var(--line);padding:3.4mm 2mm;text-align:center;position:relative;border-radius:1mm}
+.route .st b{display:block;font-size:7.6pt;color:var(--blue);margin:1mm 0 .6mm}
+.route .st span{font-size:6.3pt;color:var(--g1);line-height:1.45;display:block}
+.route .st .ic{margin:0 auto;width:8mm;height:8mm;background:#fff}
+.route .st .ic svg{width:4.2mm;height:4.2mm}
+.route .ar{width:5mm;display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:800;font-size:9pt}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:3mm}
+.case{border:.3mm solid var(--line);border-radius:1.2mm;overflow:hidden;background:#fff}
+.case .ci{height:28mm;background-size:cover;background-position:center}
+.case .cb{padding:3.4mm}
+.case .lvl{display:inline-block;font-size:5.4pt;font-weight:700;color:#fff;background:var(--teal);padding:.5mm 1.8mm;border-radius:2mm}
+.case h4{font-size:8.4pt;color:var(--navy);margin:1.4mm 0 1mm;line-height:1.35}
+.case p{font-size:6.7pt;line-height:1.6;color:var(--g1)}
+.case p b{color:var(--blue)}
+
+.ch8{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}
+.ch8 div{border:.3mm solid var(--line);border-radius:1mm;padding:2.4mm 2.6mm;font-size:7.4pt;color:var(--navy);font-weight:600;background:#fff}
+.ch8 b{display:block;color:var(--teal);font-size:7pt;margin-bottom:.6mm}
+.feat2{display:grid;grid-template-columns:52mm 1fr;gap:5mm;margin-top:1mm;height:38mm}
+.qbox{border:.3mm solid var(--line);border-radius:1.2mm;padding:3mm 3.6mm;background:var(--pale2)}
+.qh{font-size:8pt;font-weight:700;color:var(--blue);margin-bottom:1.6mm}
+.qbox ol{padding-left:4mm;font-size:7pt;line-height:1.8;color:var(--g1)}
+.xs{display:flex;flex-wrap:wrap;align-items:center;gap:1.2mm;color:var(--blue);font-weight:800;font-size:8pt}
+.xs span{background:#fff;border:.3mm solid var(--line);border-radius:3mm;padding:1mm 2.4mm;font-size:6.8pt;color:var(--navy);font-weight:600}
+/* ---------- back ---------- */
+.back{background:linear-gradient(160deg,#f5f9fd 0%,#e6f0f9 100%)}
+.back .c{position:absolute;left:0;right:0;top:110mm;text-align:center}
+.back .c .logo{justify-content:center;transform:scale(1.5)}
+.back .c p{margin-top:12mm;font-size:7.6pt;color:var(--g2);line-height:1.8}
+.back .list{position:absolute;left:30mm;right:30mm;bottom:28mm;display:grid;grid-template-columns:repeat(5,1fr);gap:1.6mm}
+.back .list div{background:#fff;border:.25mm solid var(--line);border-radius:.8mm;font-size:5.8pt;text-align:center;padding:1.6mm 0;color:var(--blue-d);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite: icons (single-weight line set) + logo mark -->
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f86cf"/><stop offset="1" stop-color="#2a5fa3"/></linearGradient>
+ </defs>
+ <symbol id="logo" viewBox="0 0 40 40">
+  <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lg)"/>
+  <rect x="9.5" y="20" width="3.6" height="8" rx="1" fill="#fff" opacity=".7"/>
+  <rect x="15" y="15.5" width="3.6" height="12.5" rx="1" fill="#fff" opacity=".85"/>
+  <circle cx="24.5" cy="17.5" r="7" fill="none" stroke="#fff" stroke-width="2.6"/>
+  <path d="M29.5 22.5l4.3 4.3" stroke="#9fe3ea" stroke-width="3" stroke-linecap="round"/>
+  <path d="M21.4 17.8l2.2 2.2 4.1-4.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ </symbol>
+ <symbol id="i-S" viewBox="0 0 24 24"><path d="M4 4.5h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/><path d="M18.5 8.5H20a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1.5v3l-3.5-3h-3.5a2 2 0 0 1-1.8-1.2"/></symbol>
+ <symbol id="i-F" viewBox="0 0 24 24"><path d="M3 9.5L12 4l9 5.5"/><path d="M4 9.5h16"/><path d="M6.5 9.5v8M10.2 9.5v8M13.8 9.5v8M17.5 9.5v8"/><path d="M4 17.5h16M3 20.5h18"/></symbol>
+ <symbol id="i-G" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5.5 12.5v8h13v-8"/><path d="M12 8.5v12"/><path d="M12 8.5C10.5 4.5 6.5 4.6 7 7c.3 1.4 2.7 1.5 5 1.5zM12 8.5c1.5-4 5.5-3.9 5-1.5-.3 1.4-2.7 1.5-5 1.5z"/></symbol>
+ <symbol id="i-R" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5"/><path d="M9.5 17.5v-3M12.5 17.5v-6M15.5 17.5v-4"/></symbol>
+ <symbol id="i-C" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.6L7.5 21l4.5-2.4 4.5 2.4-1.3-7.4"/><path d="M9.7 9.1l1.6 1.6 3-3.2"/></symbol>
+ <symbol id="i-T" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9.2 14.8l5.6-5.6"/><circle cx="9.6" cy="9.6" r=".9"/><circle cx="14.4" cy="14.4" r=".9"/></symbol>
+ <symbol id="i-M" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9S9.6 5.5 12 3z"/></symbol>
+ <symbol id="i-P" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.4-2.9 8.1-7 9.8-4.1-1.7-7-5.4-7-9.8V5.8z"/><path d="M9 12l2.1 2.1L15.2 10"/></symbol>
+ <symbol id="i-E" viewBox="0 0 24 24"><path d="M3 17.5l6-6 4 4 8-8"/><path d="M15 7.5h6v6"/></symbol>
+ <symbol id="i-O" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 13l2.1 2.1L15.2 11"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 5H8a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2.5z"/><path d="M21.5 5H16a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h6.5z"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4.5L3 7v13l6-2.5 6 2.5 6-2.5v-13L15 7z"/><path d="M9 4.5v13M15 7v13"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></symbol>
+ <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M12 17h2"/></symbol>
+ <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3.5 4.5h17l-6.5 8v6l-4 2v-8z"/></symbol>
+ <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v17M7 21h10M5 7h14"/><path d="M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><path d="M12 21s-8-4.6-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.4-8 11-8 11z"/></symbol>
+</svg>
+
+<!-- ======================= 1. COVER ======================= -->
+<section class="page cover">
+  <div class="logo"><svg class="mark"><use href="#logo"/></svg><div><div class="ko">기업진단센터</div><div class="en">CORPORATE DIAGNOSIS CENTER</div></div></div>
+
+  <div class="sub">법인영업인을 위한 정책자금 · 재무진단 실전 시리즈</div>
+  <h1>법인세일즈<br><em>라이브러리</em></h1>
+
+  <div style="position:absolute;inset:0;transform:translate(-2mm,10mm) scale(1.14);transform-origin:90mm 150mm">
+  <!-- left group -->
+  <div class="ol" style="left:33mm;top:113mm;width:33mm;height:92mm;border-radius:17mm"></div>
+  <div class="ph" style="left:34.5mm;top:115mm;width:30mm;height:30mm;border-radius:50%;background-image:url(img/sme-lathe-bw.jpg)"></div>
+  <div class="ph" style="left:34.5mm;top:146mm;width:30mm;height:30mm;border-radius:50%;background-image:url(img/sme-building.jpg)"></div>
+  <div class="ph" style="left:34.5mm;top:170mm;width:30mm;height:30mm;border-radius:50%;background:#b6c3d1;opacity:.85"></div>
+  <!-- middle pill -->
+  <div class="ol" style="left:72mm;top:126mm;width:32mm;height:82mm;border-radius:16mm"></div>
+  <div class="ph" style="left:74mm;top:128mm;width:28mm;height:78mm;border-radius:14mm;background-image:url(img/sme-complex.jpg)"></div>
+  <!-- right group -->
+  <div class="ol" style="left:110mm;top:98mm;width:36mm;height:94mm;border-radius:18mm"></div>
+  <div class="ph" style="left:112mm;top:100mm;width:32mm;height:52mm;border-radius:16mm;background-image:url(img/sme-hq.jpg)"></div>
+  <div class="ph" style="left:112mm;top:154mm;width:32mm;height:32mm;border-radius:50%;background:linear-gradient(160deg,#bfe3e6,#8fcbd2)"></div>
+  </div>
+
+  <div class="meta"><b>업종별 사례집 + 기초 · 중급 · 상급 · 심화</b>10개 카테고리 · 총 94권 · 2026 Edition</div>
+  <div class="tag">정책자금 · 정부지원금 · 대출·융자 · 재무제표<br><b>Library v1.0</b></div>
+</section>
+
+<!-- ======================= 2. INTRO + PATH ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="dots"></div>
+  <div class="p2c" style="top:26mm">
+    <div class="kick">숫자로 진단하고, 순서로 설계하고, 정직으로 클로징합니다</div>
+    <h2>법인세일즈 라이브러리 소개</h2>
+  </div>
+  <div class="p2c" style="top:52mm">
+    <div class="lbl">LIBRARY INTRODUCTION</div>
+    <p class="t" style="font-size:6.9pt">보험 GA 법인팀 · 은행 RM · 경영컨설턴트가 대표를 만나 <b style="color:var(--blue)">정책자금 · 정부지원금 · 대출·융자 · 재무제표</b>를<br>같은 언어로 진단하고 처방하도록 만든 단계별 교육 시리즈입니다.</p>
+  </div>
+
+  <div class="p2c" style="top:76mm">
+    <div class="lbl">5 PRINCIPLES</div>
+    <div class="cards">
+      <div class="card"><div class="ic"><svg><use href="#i-filter"/></svg></div><b>배제 먼저</b><span>추천 전에<br>Gate Check로<br>안 되는 회사부터</span></div>
+      <div class="card"><div class="ic"><svg><use href="#i-scale"/></svg></div><b>신보 OR 기보</b><span>보증기관은 택1<br>동시 이용 전제<br>설계 금지</span></div>
+      <div class="card"><div class="ic"><svg><use href="#i-flag"/></svg></div><b>경계값 표시</b><span>업력 3·7년<br>매출 20억<br>매출 ≠ 법정규모</span></div>
+      <div class="card"><div class="ic"><svg><use href="#i-R"/></svg></div><b>FACT 라벨</b><span>원문 확인 수치와<br>실무 기준을<br>구분해 표기</span></div>
+      <div class="card"><div class="ic"><svg><use href="#i-hand"/></svg></div><b>정직 클로징</b><span>승인 보장 · 과장<br>브로커식 수임<br>하지 않음</span></div>
+    </div>
+  </div>
+
+  <div class="p2c" style="top:128mm">
+    <div class="lbl">LEARNING PATH</div>
+  </div>
+  <div class="tl" style="position:absolute;left:24mm;right:30mm;top:134mm">
+    <div class="loop"></div>
+    <div class="row">
+      <div class="n"><i></i><b>기초 B · 19권</b><span>입사 ~ 6개월<br>개념 · 지도 · 판정<br>첫 상담</span></div>
+      <div class="n"><i></i><b>중급 M · 25권</b><span>6 ~ 18개월<br>기관 · 제도 1개 = 1권<br>처방전 작성</span></div>
+      <div class="n"><i></i><b>상급 A · 16권</b><span>1.5 ~ 3년<br>재무구조 설계<br>부결 복구</span></div>
+      <div class="n"><i></i><b>심화 X · 13권</b><span>3년 이상<br>생애주기 · 승계<br>조직 · 영업 OS</span></div>
+    </div>
+    <div class="row row2">
+      <div class="n"><i></i><b>Wave 1</b><span>온보딩 패키지<br>기초 8권 + 사례집 3권</span></div>
+      <div class="n"><i></i><b>Wave 2</b><span>현장 투입<br>처방전 · 기관 실무</span></div>
+      <div class="n"><i></i><b>Wave 3</b><span>전문화<br>상급 16권 + 사례집</span></div>
+      <div class="n"><i></i><b>Wave 4</b><span>리더<br>심화 13권</span></div>
+    </div>
+  </div>
+  <div class="p2c" style="top:206mm">
+    <div class="lbl">INDUSTRY CASEBOOK</div>
+    <p class="t" style="font-size:6.9pt">레벨과 별도로 <b style="color:var(--blue)">업종별 사례집 21권</b>이 함께 갑니다.<br>업종 미팅 30분 전, 데이터 카드 한 장과 사례 3개로 예습합니다.</p>
+  </div>
+  <div style="position:absolute;left:30mm;right:30mm;top:226mm;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm">
+    <div class="ph" style="position:relative;height:36mm;border-radius:1mm;background-image:url(img/photo-factory.jpg)"></div>
+    <div class="ph" style="position:relative;height:36mm;border-radius:1mm;background-image:url(img/sme-warehouse.jpg)"></div>
+    <div class="ph" style="position:relative;height:36mm;border-radius:1mm;background-image:url(img/photo-consult.jpg)"></div>
+  </div>
+  <div class="ft-l" style="left:18mm;bottom:12mm">02</div>
+</section>
+
+<!-- ======================= 3. STRUCTURE ======================= -->
+<section class="page">
+  <div class="hd"><div class="pn">03</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>라이브러리 구성</h2></div>
+  <div class="body">
+    <p class="lead">법인세일즈 라이브러리는 <b style="color:var(--blue)">레벨 시리즈 73권</b>과 <b style="color:var(--blue)">업종별 사례집 21권</b>으로 구성됩니다. 모든 책은 10개 카테고리 중 하나에 속하며, 근거는 자금AI 정책자금 MCP의 원문 데이터입니다.</p>
+
+    <div class="box" style="margin-top:7mm">
+      <div class="h">독자</div>
+      <div class="chips">
+        <div class="chip">보험 GA 법인팀</div><div class="chip">은행 · 캐피탈 RM</div><div class="chip">경영컨설턴트</div>
+        <div class="chip">세무 · 노무 제휴 영업</div><div class="chip">신입 법인영업인</div><div class="chip">영업 조직 리더</div>
+      </div>
+    </div>
+    <div class="up">94권 라이브러리</div>
+
+    <div class="cols">
+      <div>
+        <div class="colh">레벨 시리즈 · 73권</div>
+        <div class="li"><span>기초 B · 개념 · 판정 · 첫 상담</span><b>19권</b></div>
+        <div class="li"><span>중급 M · 기관 · 제도 실무</span><b>25권</b></div>
+        <div class="li"><span>상급 A · 설계 · 부결 복구</span><b>16권</b></div>
+        <div class="li"><span>심화 X · 생애주기 · 승계 · 조직</span><b>13권</b></div>
+        <div class="colh hl" style="margin-top:3mm">독자별 읽기 트랙</div>
+        <div class="li"><span>보험 GA · 은행 RM · 컨설턴트 · 세무제휴</span><b>4트랙</b></div>
+      </div>
+      <div>
+        <div class="colh">업종별 사례집 · 21권</div>
+        <div class="li"><span>제조 · 기계 · 금속 · 식품 · 화장품 외</span><b>7권</b></div>
+        <div class="li"><span>정보 · 콘텐츠 · SW · AI</span><b>2권</b></div>
+        <div class="li"><span>건설 · 유통 · 물류 · 외식 · 관광 · 교육</span><b>7권</b></div>
+        <div class="li"><span>환경 · 에너지 · 농업 · 수산</span><b>2권</b></div>
+        <div class="li"><span>엔지니어링 · 사업지원 · 개인서비스</span><b>3권</b></div>
+        <div class="li"><span>공통 8장 구조 · 사례 3개 · 데이터 카드</span><b>K</b></div>
+      </div>
+    </div>
+    <div class="up">근거 데이터</div>
+    <div class="src"><div class="s1">헌장 · KSIC 플레이북 · 2026 공고 · 별표1 · 별표5 · 한국은행 기업경영분석</div><div class="s2">자금AI <span>정책자금 MCP</span></div></div>
+
+    <div class="sec">업종별 사례집 공통 8장</div>
+    <div class="ch8">
+      <div><b>01</b>업종 한 장 요약</div><div><b>02</b>데이터 카드</div><div><b>03</b>Gate Check</div><div><b>04</b>자금 라우팅</div>
+      <div><b>05</b>지원금 · 인증 · 판로</div><div><b>06</b>사례 3개</div><div><b>07</b>법인영업 포인트</div><div><b>08</b>미팅 전 5분 체크</div>
+    </div>
+  </div>
+  <div class="banner" style="bottom:28mm"><b>업종 미팅 30분 전,<br><span>데이터 카드 한 장으로 대표와 같은 숫자를 봅니다.</span></b><img src="img/illust-3d.png"></div>
+  <div class="ft"><div class="logo sm"><svg class="mark"><use href="#logo"/></svg><div><div class="ko">기업진단센터</div><div class="en">CORPORATE DIAGNOSIS CENTER</div></div></div></div>
+</section>
+
+<!-- ======================= 4. CATEGORIES ======================= -->
+<section class="page">
+  <div class="hd"><div class="pn">04</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>10개 카테고리</h2></div>
+  <div class="body">
+    <div class="sec" style="margin-top:0">카테고리 체계</div>
+    <p class="t" style="margin-bottom:5mm">모든 책은 아래 10개 카테고리 중 정확히 하나에 속합니다. 업종별 사례집은 사례 안에서 10개 카테고리를 모두 가로지릅니다.</p>
+    <div class="catgrid">
+      <div><div class="ic lg"><svg><use href="#i-S"/></svg></div><code>S</code><b>영업기본기 · 상담</b><span>첫 미팅 · 진단 질문<br>처방전 · 클로징</span></div>
+      <div><div class="ic lg"><svg><use href="#i-F"/></svg></div><code>F</code><b>정책자금 · 융자</b><span>직접대출 · 보증<br>은행 · 지자체</span></div>
+      <div><div class="ic lg"><svg><use href="#i-G"/></svg></div><code>G</code><b>정부지원금</b><span>R&amp;D 출연 · 바우처<br>고용장려금</span></div>
+      <div><div class="ic lg"><svg><use href="#i-R"/></svg></div><code>R</code><b>재무제표 · 신용</b><span>비율 · 업종평균<br>신용등급 · 평가표</span></div>
+      <div><div class="ic lg"><svg><use href="#i-C"/></svg></div><code>C</code><b>인증 · IP</b><span>벤처 · 이노비즈<br>연구소 · 기술평가</span></div>
+      <div><div class="ic lg"><svg><use href="#i-T"/></svg></div><code>T</code><b>세무 · 절세</b><span>세액공제 · 감면<br>가지급금 · 법인전환</span></div>
+      <div><div class="ic lg"><svg><use href="#i-M"/></svg></div><code>M</code><b>판로</b><span>공공조달<br>수출 · 무역보험</span></div>
+      <div><div class="ic lg"><svg><use href="#i-P"/></svg></div><code>P</code><b>법인리스크 · 보험</b><span>정관 · 퇴직금<br>CEO 플랜 · 단체</span></div>
+      <div><div class="ic lg"><svg><use href="#i-E"/></svg></div><code>E</code><b>성장 · 승계</b><span>생애주기 · 투자<br>가업승계 · 중견</span></div>
+      <div><div class="ic lg"><svg><use href="#i-O"/></svg></div><code>O</code><b>시스템 · 컴플라이언스</b><span>자금AI · 파이프라인<br>브로커 규제</span></div>
+    </div>
+
+    <div class="sec" style="margin-top:9mm">Point</div>
+    <p class="t" style="margin-bottom:4mm">레벨마다 한 권이 다루는 범위가 다릅니다. 단계를 건너뛰지 않도록 졸업 기준을 함께 둡니다.</p>
+    <div class="point">
+      <div class="pcard"><svg><use href="#logo"/></svg><div class="bar"></div><b>법인세일즈<br>라이브러리</b></div>
+      <div class="prow">
+        <div class="pr"><div class="lv"><div class="ic"><svg><use href="#i-book"/></svg></div>기초</div><ul><li><b>주제 1개 = 1권</b> — 재무제표 3장, Gate Check, 정책자금 지도</li><li>졸업: 첫 미팅에서 1차 진단표를 혼자 작성</li></ul></div>
+        <div class="pr"><div class="lv"><div class="ic"><svg><use href="#i-map"/></svg></div>중급</div><ul><li><b>기관 · 제도 1개 = 1권</b> — 중진공, 신보, 기보, 은행, 산업전용자금</li><li>졸업: 처방전 1장 작성 후 신청까지 동행</li></ul></div>
+        <div class="pr"><div class="lv"><div class="ic"><svg><use href="#i-target"/></svg></div>상급</div><ul><li><b>문제 1개 = 1권</b> — 부채비율 리모델링, 합동 설계, 부결 재도전</li><li>졸업: 부결 회사를 재설계해 다시 승인</li></ul></div>
+        <div class="pr"><div class="lv"><div class="ic"><svg><use href="#i-layers"/></svg></div>심화</div><ul><li><b>전략 1개 = 1권</b> — 10년 로드맵, 가업승계, 영업 조직 OS</li><li>졸업: 고객사 10년 로드맵과 팀 파이프라인 운영</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="banner"><b>정책자금 · 정부지원금 · 대출·융자 · 재무제표<br><span>법인영업의 모든 언어를 한 시리즈로 배웁니다.</span></b><img src="img/illust-3d.png"></div>
+</section>
+
+<!-- ======================= 5. FEATURED BOOKS ======================= -->
+<section class="page">
+  <div class="hd"><div class="pn">05</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>대표 도서 소개</h2></div>
+  <div class="body">
+    <div class="sec" style="margin-top:0">기초 시리즈 · 재무제표 · 신용평가</div>
+    <div class="band">B-R01 『재무제표 3장 10분 — 재무상태표 · 손익계산서 · 현금흐름표』</div>
+    <div class="feat">
+      <div>
+        <p class="t">회계 전공이 아니어도 대표 앞에서 재무제표를 펴고 핵심 다섯 곳을 짚을 수 있게 만드는 책입니다. 관통 사례 ㈜한결정밀(C29, 업력 5년, 매출 28억, 부채비율 310%)의 재무제표로 10분 브리핑을 실습합니다.</p>
+        <ol class="toc">
+          <li>재무상태표 — 어디에 돈이 묶여 있나</li>
+          <li>손익계산서 — 매출에서 순이익까지</li>
+          <li>현금흐름표 — 이익은 났는데 왜 돈이 없나</li>
+          <li>세 장을 잇는 연결고리</li>
+          <li>표준재무제표증명 vs 감사보고서</li>
+          <li>㈜한결정밀 10분 브리핑 실습</li>
+        </ol>
+      </div>
+      <div class="bookc">
+        <div class="bl">기업진단센터</div>
+        <div class="bh">기초 B-R01</div>
+        <div class="bt">재무제표<br><em>3장 10분</em></div>
+        <div class="ph b1" style="background-image:url(img/sme-lathe-bw.jpg)"></div>
+        <div class="ph b2" style="background-image:url(img/sme-complex.jpg)"></div>
+        <div class="ph b3" style="background-image:url(img/sme-building.jpg)"></div>
+        <div class="ph b4"></div>
+      </div>
+    </div>
+
+    <div class="sec">중급 시리즈 · 정책자금 · 대출 · 융자</div>
+    <div class="two">
+      <div>
+        <div class="band">M-F01 중진공 정책자금 완전정복</div>
+        <p class="t" style="margin-top:2.4mm">2026 중기부 정책자금 4조 4,313억의 구조부터 잔액한도 60억(비수도권 70억), 제한부채비율과 적용예외, 평가표와 부결 사유까지 한 권에 담았습니다.</p>
+      </div>
+      <div>
+        <div class="band">M-F07 산업전용자금</div>
+        <p class="t" style="margin-top:2.4mm">aT 식품자금, K-뷰티론, 콘진원 보증, 관광진흥기금, 환경 · 에너지 융자처럼 일반 정책자금보다 먼저 검토하는 업종 전용 자금을 정리합니다.</p>
+      </div>
+    </div>
+    <div class="imgs"><div style="background-image:url(img/photo-consult.jpg)"></div><div style="background-image:url(img/photo-data.jpg)"></div></div>
+
+    <div class="sec">상급 시리즈 · 재무구조 설계</div>
+    <div class="feat2">
+      <div class="ph" style="position:relative;border-radius:1mm;background-image:url(img/sme-building.jpg)"></div>
+      <div>
+        <div class="band" style="text-align:left;padding-left:3mm">A-R01 부채비율 리모델링 — 별표5를 이기는 재무구조</div>
+        <p class="t" style="margin-top:2.4mm">제한부채비율 = 업종평균 × 3 (최소 200 · 최대 500). 업력 7년 미만, 시설투자, R&amp;D 1.5% 이상 등 적용예외를 먼저 판정하고, 가수금 자본전환 · 증자 · 단기차입 장기 전환처럼 정당한 수단만 씁니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="banner"><b>모든 수치는 MCP 원문으로 확인한 <span style="color:var(--blue);font-weight:700">[FACT]</span>,<br><span>현장 기준은 [실무], 확인이 필요한 항목은 [❓]로 표시합니다.</span></b><img src="img/illust-3d.png"></div>
+</section>
+
+<!-- ======================= 6. CASEBOOK ======================= -->
+<section class="page">
+  <div class="hd"><div class="pn">06</div><div class="en">CORPORATE DIAGNOSIS CENTER</div><h2>업종별 사례집 미리보기</h2></div>
+  <div class="body">
+    <div class="sec" style="margin-top:0">K01 기계 · 장비 제조 (KSIC C29) — 데이터 카드</div>
+    <div class="kpis">
+      <div class="kpi"><span>부채비율</span><b>106.3%</b><i>중소 평균</i></div>
+      <div class="kpi"><span>영업이익률</span><b>4.76%</b><i>중소 평균</i></div>
+      <div class="kpi"><span>이자보상비율</span><b>237.8%</b><i>중소 평균</i></div>
+      <div class="kpi"><span>유동비율</span><b>163.4%</b><i>중소 평균</i></div>
+      <div class="kpi hl"><span>제한부채비율</span><b>327.9%</b><i>별표5</i></div>
+    </div>
+    <div class="note">출처: 한국은행 기업경영분석 2024 (C29 기타 기계 및 장비, 중소기업) · 2026 정책자금 별표5 업종별 융자제한 부채비율</div>
+
+    <div class="sec">자금 라우팅</div>
+    <div class="route">
+      <div class="st"><div class="ic"><svg><use href="#i-filter"/></svg></div><b>Gate Check</b><span>연체 · 체납<br>별표1 · 규모 · 업력</span></div>
+      <div class="ar">›</div>
+      <div class="st"><div class="ic"><svg><use href="#i-factory"/></svg></div><b>전용 · 신규 트랙</b><span>AX 스프린트<br>1,400억 · 0.1%p</span></div>
+      <div class="ar">›</div>
+      <div class="st"><div class="ic"><svg><use href="#i-F"/></svg></div><b>중진공</b><span>혁신성장 · 시설<br>잔액한도 60억</span></div>
+      <div class="ar">›</div>
+      <div class="st"><div class="ic"><svg><use href="#i-P"/></svg></div><b>신보 OR 기보</b><span>보증기관 택1<br>특허 · 연구소 시 기보</span></div>
+      <div class="ar">›</div>
+      <div class="st"><div class="ic"><svg><use href="#i-E"/></svg></div><b>은행 · 지자체</b><span>이차보전<br>담보 · 시설</span></div>
+    </div>
+
+    <div class="sec">사례 3개 <span style="font-weight:500;color:var(--g2);font-size:6.5pt;margin-left:1mm">가상 합성 사례</span></div>
+    <div class="cases">
+      <div class="case"><div class="ci" style="background-image:url(img/sme-lathe-bw.jpg)"></div><div class="cb"><span class="lvl">기초</span><h4>업력 2년 설비 조립 법인<br>매출 6억</h4><p>창업기반 운전자금과 <b>벤처 확인</b>을 함께 준비. 업력 3년 미만이라 비재무 평가 비중이 큽니다.</p></div></div>
+      <div class="case"><div class="ci" style="background-image:url(img/photo-factory.jpg)"></div><div class="cb"><span class="lvl" style="background:var(--blue)">중급</span><h4>㈜한결정밀 · 매출 28억<br>부채비율 310%</h4><p>제한선 327.9%에 근접. <b>가수금 자본전환</b>을 검토한 뒤 중진공 신청, 보증은 신보를 유지합니다.</p></div></div>
+      <div class="case"><div class="ci" style="background-image:url(img/sme-hq.jpg)"></div><div class="cb"><span class="lvl" style="background:var(--navy)">상급</span><h4>업력 12년 · 매출 180억<br>공장 이전</h4><p>시설자금 + 은행 담보 + 지자체 투자보조를 조합하고 <b>CEO 플랜 · 승계</b> 대화를 시작합니다.</p></div></div>
+    </div>
+
+    <div class="sec">법인영업 포인트</div>
+    <div class="two" style="margin-top:0">
+      <div class="qbox"><div class="qh">첫 미팅 질문 5</div><ol>
+        <li>수주가 몰리는 달과 비는 달은 언제인가요?</li><li>매출채권 회수에 보통 며칠 걸리나요?</li>
+        <li>최근 3년 안에 설비를 들이셨나요?</li><li>특허나 연구소가 있으신가요?</li><li>지금 쓰는 보증은 신보인가요, 기보인가요?</li></ol></div>
+      <div class="qbox"><div class="qh">Cross Sell 순서</div>
+        <div class="xs"><span>정책자금</span>›<span>재무 점검</span>›<span>세액공제</span>›<span>정관 · 퇴직금</span>›<span>CEO 플랜 · 승계</span></div>
+        <p class="t" style="margin-top:2mm;font-size:7pt">신뢰가 쌓인 순서대로 제안합니다. 정책자금 승인을 조건으로 보험 가입을 요구하지 않습니다.</p></div>
+    </div>
+  </div>
+  <div class="ft"><div class="logo sm"><svg class="mark"><use href="#logo"/></svg><div><div class="ko">기업진단센터</div><div class="en">CORPORATE DIAGNOSIS CENTER</div></div></div></div>
+</section>
+
+<!-- ======================= 7. BACK COVER ======================= -->
+<section class="page back">
+  <div class="c">
+    <div class="logo"><svg class="mark"><use href="#logo"/></svg><div style="text-align:left"><div class="ko">기업진단센터</div><div class="en">CORPORATE DIAGNOSIS CENTER</div></div></div>
+    <p>숫자로 진단하고, 순서로 설계하고, 정직으로 클로징합니다.<br>법인세일즈 라이브러리 v1.0 · 2026</p>
+  </div>
+  <div class="list">
+    <div>S 영업기본기</div><div>F 정책자금 · 융자</div><div>G 정부지원금</div><div>R 재무제표 · 신용</div><div>C 인증 · IP</div>
+    <div>T 세무 · 절세</div><div>M 판로</div><div>P 법인리스크 · 보험</div><div>E 성장 · 승계</div><div>O 시스템</div>
+  </div>
+</section>
+
+</body>
+</html>
